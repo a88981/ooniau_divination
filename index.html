@@ -751,6 +751,12 @@
     /* Footer */
     footer { flex-direction: column; gap: 0.8rem; text-align: center; padding: 1.5rem; }
 
+    /* Stack price rows on mobile */
+    div[style*="flex-wrap: wrap"][style*="align-items: baseline"] .price-sep { display: none !important; }
+    div[style*="flex-wrap: wrap"][style*="align-items: baseline"] {
+      row-gap: 0.2rem;
+    }
+
     /* Contact */
     .contact-box { padding: 3rem 1.5rem; }
   }
@@ -977,15 +983,12 @@
           </div>
           <div style="padding: 1.1rem 1.3rem; background: #FFFFFF; border-radius: 8px; border: 1px solid rgba(232,184,0,0.2); min-height: 220px;">
             <div style="font-family: 'Noto Serif TC', serif; font-size: 0.95rem; font-weight: 400; color: var(--charcoal); margin-bottom: 0.5rem;">線上占卜</div>
-            <div style="margin-bottom: 0.8rem;">
-              <div style="display: flex; align-items: baseline; gap: 0.5rem; margin-bottom: 0.2rem;">
-                <span style="font-size: 0.7rem; color: #AAAAAA;">非會員</span>
-                <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; color: var(--deep-wine);">$2,100<span style="font-size: 0.78rem;"> / 60 分鐘</span></span>
-              </div>
-              <div style="display: flex; align-items: baseline; gap: 0.5rem;">
-                <span style="font-size: 0.7rem; color: #9B90B8;">暖暖包</span>
-                <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; color: #9B90B8;">$2,000<span style="font-size: 0.78rem;"> / 60 分鐘</span></span>
-              </div>
+            <div style="display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.8rem; flex-wrap: wrap;">
+              <span style="font-size: 0.7rem; color: #AAAAAA;">非會員</span>
+              <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; color: #9080C0;">$2,100<span style="font-size: 0.78rem;"> / 60 分鐘</span></span>
+              <span style="color: rgba(155,144,184,0.35);">｜</span>
+              <span style="font-size: 0.7rem; color: #AAAAAA;">暖暖包</span>
+              <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; color: #9080C0;">$2,000<span style="font-size: 0.78rem;"> / 60 分鐘</span></span>
             </div>
             <div style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.8;">透過 Google 會議視訊，全程錄影後寄給你<br>（不需開鏡頭，需開麥克風）。<br>請在安靜環境進行，若環境不佳，暖暖有權拒絕占卜。</div>
           </div>
@@ -1069,10 +1072,10 @@
             </div>
             <div style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.4rem; flex-wrap: wrap;">
             <span style="font-size: 0.7rem; color: #AAAAAA;">非會員</span>
-            <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--deep-wine);">$500</span>
+            <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #9080C0;">$500</span>
             <span style="color: rgba(155,144,184,0.4);">｜</span>
-            <span style="font-size: 0.7rem; color: #9B90B8;">暖暖包</span>
-            <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #9B90B8;">$450</span>
+            <span style="font-size: 0.7rem; color: #AAAAAA;">暖暖包</span>
+            <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #9080C0;">$450</span>
           </div>
             <div style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.8;">三張萬用牌陣，精準給你整體訊息與未來的發展方向。</div>
           </div>
@@ -1084,10 +1087,10 @@
             </div>
             <div style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.4rem; flex-wrap: wrap;">
               <span style="font-size: 0.7rem; color: #AAAAAA;">非會員</span>
-              <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--deep-wine);">$300</span>
+              <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #9080C0;">$300</span>
               <span style="color: rgba(155,144,184,0.4);">｜</span>
-              <span style="font-size: 0.7rem; color: #9B90B8;">暖暖包</span>
-              <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #9B90B8;">$250</span>
+              <span style="font-size: 0.7rem; color: #AAAAAA;">暖暖包</span>
+              <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #9080C0;">$250</span>
             </div>
             <div style="font-size: 0.85rem; color: var(--text-muted); line-height: 1.8;">潛意識針對心中的問題，給予你當下需要的提醒跟指引。</div>
           </div>
@@ -1101,10 +1104,10 @@
           </div>
           <div style="display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.4rem; flex-wrap: wrap;">
             <span style="font-size: 0.7rem; color: #AAAAAA;">非會員</span>
-            <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--deep-wine);">$1,000</span>
+            <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #9080C0;">$1,000</span>
             <span style="color: rgba(155,144,184,0.35); padding: 0 0.2rem;">｜</span>
-            <span style="font-size: 0.7rem; color: #9B90B8;">暖暖包</span>
-            <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #9B90B8;">$950</span>
+            <span style="font-size: 0.7rem; color: #AAAAAA;">暖暖包</span>
+            <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #9080C0;">$950</span>
           </div>
           <div class="service-warn" style="margin: 0.4rem 0 0.8rem;">增加一個選項 ＋ $350</div>
           <ul class="service-list" style="font-size: 0.82rem;">
@@ -1121,12 +1124,12 @@
             <div style="font-family: 'Noto Serif TC', serif; font-size: 0.95rem; color: var(--charcoal);">感情牌陣</div>
             <span style="font-size:0.72rem;color:#9B90B8;background:#F1EDF7;border:1px solid rgba(155,144,184,0.4);padding:0.2rem 0.8rem;border-radius:20px;white-space:nowrap;display:inline-block;">影片解析</span>
           </div>
-          <div style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.4rem; flex-wrap: wrap;">
+          <div style="display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.4rem; flex-wrap: wrap;">
             <span style="font-size: 0.7rem; color: #AAAAAA;">非會員</span>
-            <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--deep-wine);">$1,500</span>
-            <span style="color: rgba(155,144,184,0.4);">｜</span>
-            <span style="font-size: 0.7rem; color: #9B90B8;">暖暖包</span>
-            <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #9B90B8;">$1,450</span>
+            <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #9080C0;">$1,500</span>
+            <span style="color: rgba(155,144,184,0.35);">｜</span>
+            <span style="font-size: 0.7rem; color: #AAAAAA;">暖暖包</span>
+            <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #9080C0;">$1,450</span>
           </div>
           <div class="service-warn" style="margin: 0.4rem 0 0.8rem;">⚠ 暗戀或與對方不熟識不適合</div>
           <ul class="service-list" style="font-size: 0.82rem;">
@@ -1143,12 +1146,12 @@
             <div style="font-family: 'Noto Serif TC', serif; font-size: 0.95rem; color: var(--charcoal);">工作牌陣</div>
             <span style="font-size:0.72rem;color:#9B90B8;background:#F1EDF7;border:1px solid rgba(155,144,184,0.4);padding:0.2rem 0.8rem;border-radius:20px;white-space:nowrap;display:inline-block;">影片解析</span>
           </div>
-          <div style="display: flex; align-items: center; gap: 0.8rem; margin-bottom: 0.4rem; flex-wrap: wrap;">
+          <div style="display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.4rem; flex-wrap: wrap;">
             <span style="font-size: 0.7rem; color: #AAAAAA;">非會員</span>
-            <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: var(--deep-wine);">$1,500</span>
-            <span style="color: rgba(155,144,184,0.4);">｜</span>
-            <span style="font-size: 0.7rem; color: #9B90B8;">暖暖包</span>
-            <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #9B90B8;">$1,450</span>
+            <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #9080C0;">$1,500</span>
+            <span style="color: rgba(155,144,184,0.35);">｜</span>
+            <span style="font-size: 0.7rem; color: #AAAAAA;">暖暖包</span>
+            <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; color: #9080C0;">$1,450</span>
           </div>
           <div class="service-warn" style="margin: 0.4rem 0 0.8rem;">⚠ 待業找工作不適合</div>
           <ul class="service-list" style="font-size: 0.82rem;">
