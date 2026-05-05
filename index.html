@@ -698,12 +698,20 @@
 
     /* One-on-one pricing: stack vertically */
     div[style*="grid-template-columns: 1fr 1.3fr"],
-    div[style*="grid-template-columns: 1fr 1fr"] {
+    div[style*="grid-template-columns: 1fr 1fr"],
+    div[style*="grid-template-columns: 1fr 1fr; gap: 2rem"] {
       grid-template-columns: 1fr !important;
     }
     div[style*="grid-template-columns: 1fr 1fr; gap: 1rem"] {
       grid-template-columns: 1fr !important;
     }
+
+    /* Contact buttons stack vertically */
+    .contact-btn { display: block; text-align: center; margin-left: 0 !important; margin-bottom: 0.8rem; }
+
+    /* Price row wrap on mobile */
+    div[style*="flex-wrap: nowrap"] { flex-wrap: wrap !important; }
+    span[style*="white-space: nowrap"] { white-space: normal !important; }
 
     /* Rules grid */
     div[style*="grid-template-columns: 1fr 1fr; gap: 1.4rem"] {
