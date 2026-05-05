@@ -751,10 +751,20 @@
     /* Footer */
     footer { flex-direction: column; gap: 0.8rem; text-align: center; padding: 1.5rem; }
 
-    /* Stack price rows on mobile */
-    div[style*="flex-wrap: wrap"][style*="align-items: baseline"] .price-sep { display: none !important; }
-    div[style*="flex-wrap: wrap"][style*="align-items: baseline"] {
-      row-gap: 0.2rem;
+    /* Stack price rows on mobile - hide separator, wrap to two lines */
+    .price-row { display: grid !important; grid-template-columns: auto 1fr !important; gap: 0.3rem 0.5rem !important; }
+    .price-row .sep { display: none !important; }
+    div[style*="flex-wrap: wrap"][style*="align-items: baseline"][style*="gap: 0.6rem"] {
+      display: grid !important;
+      grid-template-columns: auto 1fr !important;
+      gap: 0.2rem 0.4rem !important;
+      align-items: center !important;
+    }
+    div[style*="flex-wrap: wrap"][style*="align-items: baseline"][style*="gap: 0.6rem"] span:nth-child(3) {
+      display: none !important;
+    }
+    div[style*="flex-wrap: wrap"][style*="align-items: baseline"][style*="gap: 0.6rem"] span:nth-child(4) {
+      grid-column: 1 !important;
     }
 
     /* Contact */
@@ -982,13 +992,15 @@
             <div style="font-size: 0.72rem; letter-spacing: 0.2em; color: var(--dusty-rose); text-transform: uppercase; margin-bottom: 0.8rem;">收費方式</div>
           </div>
           <div style="padding: 1.1rem 1.3rem; background: #FFFFFF; border-radius: 8px; border: 1px solid rgba(232,184,0,0.2); min-height: 220px;">
-            <div style="font-family: 'Noto Serif TC', serif; font-size: 0.95rem; font-weight: 400; color: var(--charcoal); margin-bottom: 0.5rem;">線上占卜</div>
-            <div style="display: flex; align-items: baseline; gap: 0.6rem; margin-bottom: 0.8rem; flex-wrap: wrap;">
-              <span style="font-size: 0.7rem; color: #AAAAAA;">非會員</span>
-              <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; color: #9080C0;">$2,100<span style="font-size: 0.78rem;"> / 60 分鐘</span></span>
-              <span style="color: rgba(155,144,184,0.35);">｜</span>
-              <span style="font-size: 0.7rem; color: #AAAAAA;">暖暖包</span>
-              <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; color: #9080C0;">$2,000<span style="font-size: 0.78rem;"> / 60 分鐘</span></span>
+            <div style="font-family: 'Noto Serif TC', serif; font-size: 0.95rem; font-weight: 400; color: var(--charcoal); margin-bottom: 0.5rem;">線上占卜 <span style="font-size: 0.78rem; color: var(--text-muted);">1hr</span></div>
+            <div style="margin-bottom: 0.8rem;">
+              <div style="font-size: 0.82rem; color: #AAAAAA; display: flex; align-items: baseline; gap: 0.5rem; flex-wrap: wrap;">
+                <span>非會員</span>
+                <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; color: #9080C0;">$2,100</span>
+                <span style="color: rgba(155,144,184,0.35);">｜</span>
+                <span>暖暖包</span>
+                <span style="font-family: 'Cormorant Garamond', serif; font-size: 1.7rem; color: #9080C0;">$2,000</span>
+              </div>
             </div>
             <div style="font-size: 0.88rem; color: var(--text-muted); line-height: 1.8;">透過 Google 會議視訊，全程錄影後寄給你<br>（不需開鏡頭，需開麥克風）。<br>請在安靜環境進行，若環境不佳，暖暖有權拒絕占卜。</div>
           </div>
