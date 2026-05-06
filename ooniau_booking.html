@@ -135,6 +135,7 @@
   input[type="date"],
   input[type="time"],
   input[type="number"],
+  input[type="email"],
   select,
   textarea {
     width: 100%;
@@ -286,18 +287,16 @@
         <input type="text" name="Discord ID" placeholder="輸入你的 Discord ID" required>
       </div>
 
-      <!-- 數字 -->
       <div class="form-group">
-        <label>內心想一個數字 <span class="required">✦</span></label>
-        <div class="number-row">
-          <div class="select-wrap">
-            <select name="心中數字" required>
-              <option value="">選擇</option>
-              <!-- JS 生成 01-99 -->
-            </select>
-          </div>
-          <p>閉上眼睛，心中浮現的第一個數字是？</p>
-        </div>
+        <label>聯絡信箱 <span class="required">✦</span></label>
+        <input type="email" name="聯絡信箱" placeholder="example@email.com" required style="width:100%;box-sizing:border-box;">
+      </div>
+
+      <div class="form-group">
+        <label style="display: flex; align-items: center; gap: 0.8rem; cursor: pointer;">
+          <input type="checkbox" name="暖暖包會員" value="是" style="width: 16px; height: 16px; accent-color: #9B90B8; cursor: pointer; flex-shrink: 0;">
+          <span>我是<strong>暖暖包</strong>會員</span>
+        </label>
       </div>
 
       <!-- 占卜類型 -->
@@ -318,11 +317,18 @@
         </div>
       </div>
 
-      <div class="form-group">
-        <label style="display: flex; align-items: center; gap: 0.8rem; cursor: pointer;">
-          <input type="checkbox" name="暖暖包會員" value="是" style="width: 16px; height: 16px; accent-color: #9B90B8; cursor: pointer; flex-shrink: 0;">
-          <span>我是<strong>暖暖包</strong>會員</span>
-        </label>
+      <!-- 數字 -->
+      <div class="form-group" id="numberGroup" style="display:none;">
+        <label>內心想一個數字 <span class="required">✦</span></label>
+        <div class="number-row">
+          <div class="select-wrap">
+            <select name="心中數字" id="numberSelect">
+              <option value="">選擇</option>
+              <!-- JS 生成 01-99 -->
+            </select>
+          </div>
+          <p>閉上眼睛，心中浮現的第一個數字是？</p>
+        </div>
       </div>
 
       <div class="form-group" id="datetimeGroup">
@@ -382,6 +388,34 @@
 </div>
 
 <script>
+  // 根據占卜方案顯示/隱藏欄位
+  const planSelect = document.querySelector('select[name="占卜方案"]');
+  const numberGroup = document.getElementById('numberGroup');
+  const numberSelect = document.getElementById('numberSelect');
+  const datetimeGroup = document.getElementById('datetimeGroup');
+
+  // 預設隱藏
+  datetimeGroup.style.display = 'none';
+  datetimeGroup.querySelector('input[type="date"]').required = false;
+
+  planSelect.addEventListener('change', () => {
+    const val = planSelect.value;
+    const showDatetime = (val === '一對一線上占卜');
+    const showNumber = (val === '離線占卜｜單題占卜' || val === '離線占卜｜指引占卜' || val === '離線占卜｜選擇牌陣' || val === '離線占卜｜感情牌陣' || val === '離線占卜｜工作牌陣');
+
+    datetimeGroup.style.display = showDatetime ? 'block' : 'none';
+    datetimeGroup.querySelector('input[type="date"]').required = showDatetime;
+
+    numberGroup.style.display = showNumber ? 'block' : 'none';
+    numberSelect.required = showNumber;
+
+    if (!showDatetime) {
+      datetimeGroup.querySelector('input[type="date"]').value = '';
+      datetimeGroup.querySelector('input[type="time"]').value = '';
+    }
+    if (!showNumber) numberSelect.value = '';
+  });
+
   // 生成 01-99 選項
   const select = document.querySelector('select[name="心中數字"]');
   for (let i = 1; i <= 99; i++) {
