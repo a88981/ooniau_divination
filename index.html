@@ -773,6 +773,9 @@
       font-size: 1.25rem !important;
     }
 
+    .faq-nope { font-size: 0.7rem !important; line-height: 1.5 !important; }
+    .faq-nope-grid { gap: 0.25rem !important; }
+
     /* Contact */
     .contact-box { padding: 3rem 1.5rem; }
   }
@@ -927,9 +930,9 @@
     </div>
 
     <div style="margin-top: 2rem; text-align: center; background: #F1EDF7; border: 1px solid rgba(155,144,184,0.2); border-radius: 8px; padding: 2rem 2.5rem;">
-      <p>所有的答案都不會幫你做決定，只會給予建議。<br>
-      你可以選擇採用也可以不採用，就當作再聽氣象預報。<br>
-      <span class="highlight">為自己的決定負責，並且相信自己已經做到最好了！</span></p>
+      <p>所有的答案都不會幫你做決定，<span class="mobile-br"><br></span>只會給予建議。<br>
+      你可以選擇採用也可以不採用，<span class="mobile-br"><br></span>就當作再聽氣象預報。<br>
+      <span class="highlight">為自己的決定負責，<span class="mobile-br"><br></span>並且相信自己已經做到最好了！</span></p>
     </div>
   </div>
 </section>
@@ -1406,14 +1409,4 @@
     }
   }
 
-  // seamless auto-scroll reviews
-  const track = document.querySelector('.reviews-track');
-  if (track) {
-    // duplicate cards for seamless loop
-    const cards = track.innerHTML;
-    track.innerHTML = cards + cards;
-  }
-</script>
-
-</body>
-</html>
+  // seamless auto-s
