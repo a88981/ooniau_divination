@@ -1069,7 +1069,7 @@
 
           <div>
             <div style="color: var(--charcoal); font-weight: 500; margin-bottom: 0.25rem;">⚠️ 突發狀況</div>
-            <div style="color: var(--text-muted);">若因我方突發狀況（如設備、身體不適）<span class="mobile-br"><br></span>無法進行，<br>會主動聯繫你，<span class="mobile-br"><br></span>並提供「全額退款」或「優先改期」。</div>
+            <div style="color: var(--text-muted);">若因我方突發狀況（如設備、身體不適）<span class="mobile-br"><br></span>無法進行，會主動聯繫你，<br>並提供「全額退款」或「優先改期」。</div>
           </div>
 
         </div>
@@ -1409,4 +1409,14 @@
     }
   }
 
-  // seamless auto-s
+  // seamless auto-scroll reviews
+  const track = document.querySelector('.reviews-track');
+  if (track) {
+    // duplicate cards for seamless loop
+    const cards = track.innerHTML;
+    track.innerHTML = cards + cards;
+  }
+</script>
+
+</body>
+</html>
